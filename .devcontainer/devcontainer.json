@@ -1,0 +1,113 @@
+{
+  "name": "Polyglot Dev Environment (Go, Python, Rust, JS/TS)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "latest",
+      "installTools": true
+    },
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "updateContentCommand": "bash .devcontainer/setup.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscodevim.vim",
+        "golang.go",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "rust-lang.rust-analyzer",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "github.copilot"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+
+        // Go (gopls + gofmt)
+        "go.useLanguageServer": true,
+        "go.formatTool": "gofmt",
+        "[go]": {
+          "editor.defaultFormatter": "golang.go"
+        },
+
+        // Python (Ruff)
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          }
+        },
+
+        // Rust (rust-analyzer)
+        "rust-analyzer.check.command": "clippy",
+        "[rust]": {
+          "editor.defaultFormatter": "rust-lang.rust-analyzer"
+        },
+
+        // JS / TS (ESLint + Prettier)
+        "[javascript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "eslint.validate": [
+          "javascript",
+          "javascriptreact",
+          "typescript",
+          "typescriptreact"
+        ],
+
+        // VS Code Vim keybindings matching your mappings.lua
+        "vim.leader": "<space>",
+        "vim.handleKeys": {
+          "<C-s>": false
+        },
+        "vim.normalModeKeyBindingsNonRecursive": [
+          {
+            "before": [";"],
+            "after": [":"]
+          },
+          {
+            "before": ["<leader>", "ct"],
+            "commands": ["github.copilot.toggleCopilot"]
+          },
+          {
+            "before": ["<leader>", "mp"],
+            "commands": ["markdown.showPreviewToSide"]
+          }
+        ],
+        "vim.insertModeKeyBindings": [
+          {
+            "before": ["j", "k"],
+            "after": ["<Esc>"]
+          }
+        ],
+        "vim.insertModeKeyBindingsNonRecursive": [
+          {
+            "before": [";", ";"],
+            "after": [":", "="]
+          },
+          {
+            "before": ["<S-BS>"],
+            "after": ["<Right>"]
+          }
+        ]
+      }
+    }
+  }
+}
